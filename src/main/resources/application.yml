@@ -1,0 +1,29 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: weather-info-service
+
+  # File-based H2 database -> data survives restarts (persistent storage requirement).
+  datasource:
+    url: jdbc:h2:file:./data/weatherdb;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+weather:
+  api:
+    # Never hardcode the key. It's read from the WEATHER_API_KEY environment variable.
+    key: ${WEATHER_API_KEY}
+    base-url: https://api.weatherapi.com/v1/current.json
+  cache:
+    ttl-seconds: 60
